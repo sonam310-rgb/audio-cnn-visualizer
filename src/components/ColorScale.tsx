@@ -4,8 +4,8 @@ const ColorScale = ({
   min = -1,
   max = 1,
 }: {
-  // width?: number;
-  // height?: number;
+  width?: number;
+  height?: number;
   min?: number;
   max?: number;
 }) => {
