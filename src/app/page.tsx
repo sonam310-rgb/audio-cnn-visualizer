@@ -214,7 +214,51 @@ export default function HomePage() {
                 variant="outline"
                 size="lg"
               >
-                {isLoading ? "Analysing..." : "Choose File"}
+                {/* {isLoading ? "Analysing..." : "Choose File"}
+                 */}
+                {isLoading ? (
+                  <>
+                    <svg
+                      className="h-4 w-4 animate-spin text-black"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                      ></path>
+                    </svg>
+                    Analysing...
+                  </>
+                ) : (
+                  <>
+                    <svg
+                      className="h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0l-4 4m4-4l4 4"
+                      />
+                    </svg>
+                    Choose File
+                  </>
+                )}
               </Button>
             </div>
 
@@ -321,8 +365,13 @@ export default function HomePage() {
                         />
                       </div>
                       {internals[mainName] && (
+                        // <div className="grid h-80 grid-cols-2 gap-2 overflow-y-auto rounded border border-stone-200 bg-stone-50 p-2">
                         <div className="h-80 overflow-y-auto rounded border border-stone-200 bg-stone-50 p-2">
-                          <div className="space-y-2">
+                          {/* <div className="space-y-2">
+                           */}
+                          {/* <div className="grid grid-cols-2 gap-2">
+                           */}
+                          <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
                             {internals[mainName]
                               .sort(([a], [b]) => a.localeCompare(b))
                               .map(([layerName, layerData]) => (

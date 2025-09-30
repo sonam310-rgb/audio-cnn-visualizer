@@ -21,11 +21,11 @@ const FeatureMap = ({
     .reduce((acc, val) => Math.max(acc, Math.abs(val ?? 0)), 0);
 
   return (
-    <div className="w-full text-center">
+    <div className="w-full text-center ">
       <svg
         viewBox={`0 0 ${mapWidth} ${mapHeight}`}
         preserveAspectRatio="none"
-        className={`mx-auto block rounded border border-stone-200 ${internal ? "w-full max-w-32" : spectrogram ? "w-full object-contain" : "max-h-[300px] w-full max-w-[500px] object-contain"}`}
+        className={`mx-auto block rounded border border-stone-200 ${internal ? "w-full" : spectrogram ? "w-full object-contain" : "max-h-[300px] w-full max-w-[500px] object-contain"}`}
       >
         {data.flatMap((row, i) =>
           row.map((value, j) => {
